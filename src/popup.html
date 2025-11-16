@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Karma</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+        }
+
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            margin: 0;
+            width: 360px;
+            background: #0f1722;
+            color: #eef2f5;
+        }
+
+        header {
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #152232;
+        }
+
+        h1 {
+            font-size: 1rem;
+            margin: 0;
+            letter-spacing: .5px;
+        }
+
+        .karma-badge {
+            background: #1e9e6f;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 24px;
+            font-weight: 600;
+            font-size: .85rem;
+        }
+
+        section {
+            padding: 14px 16px 4px;
+        }
+
+        .section-title {
+            font-size: .75rem;
+            text-transform: uppercase;
+            opacity: .65;
+            margin: 0 0 6px;
+            letter-spacing: .7px;
+        }
+
+        .hours-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .hours-list li {
+            background: #1f2d3e;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: .72rem;
+            flex: 1 1 45%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .resources {
+            max-height: 150px;
+            overflow: auto;
+        }
+
+        .resource-item {
+            font-size: .7rem;
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+        }
+
+        .resource-item a {
+            color: #4fb6ff;
+            text-decoration: none;
+        }
+
+        .resource-item:last-child {
+            border-bottom: none;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #1f2d3e;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .progress-bar span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #1e9e6f, #33c48a);
+            width: 0;
+            transition: width .4s ease;
+        }
+
+        .rec-item {
+            background: #1f2d3e;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .rec-item h4 {
+            margin: 0 0 4px;
+            font-size: .75rem;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: .7rem;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin: 12px 0 4px;
+        }
+
+        .btn {
+            background: #1f2d3e;
+            color: #fff;
+            padding: 8px 10px;
+            flex: 1;
+        }
+
+        .btn.primary {
+            background: #1e9e6f;
+        }
+
+        footer {
+            padding: 10px 16px 16px;
+            display: flex;
+            gap: 8px;
+        }
+
+        footer button {
+            flex: 1;
+            padding: 8px 10px;
+            background: #1f2d3e;
+            color: #fff;
+        }
+
+        footer button.primary {
+            background: #276fa8;
+        }
+
+        .small {
+            font-size: .6rem;
+            opacity: .55;
+            margin-top: 4px;
+        }
+
+        .empty {
+            opacity: .5;
+            font-size: .65rem;
+        }
+
+        a.inline-link {
+            color: #4fb6ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Digital Karma</h1>
+        <div class="karma-badge" id="karma">0</div>
+    </header>
+    <section>
+        <p class="section-title">Today's Study Time</p>
+        <ul id="hoursList" class="hours-list"></ul>
+        <div class="small" id="totalStudy"></div>
+    </section>
+    <section>
+        <p class="section-title">Progress</p>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+        <div class="small" id="progressLabel">0 / 2h goal</div>
+    </section>
+    <section>
+        <p class="section-title">Recommended</p>
+        <div id="recs"></div>
+    </section>
+    <section>
+        <p class="section-title">Saved Resources</p>
+        <div class="resources" id="resources"></div>
+    </section>
+    <footer>
+        <button id="openOptions">Settings</button>
+        <button id="share" class="primary">Share</button>
+    </footer>
+    <script src="popup.js"></script>
+</body>
+
+</html>

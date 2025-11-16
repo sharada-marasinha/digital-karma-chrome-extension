@@ -1,0 +1,84 @@
+#digital-karma-modal {
+    position: fixed;
+    z-index: 999999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+#digital-karma-modal .dk-container {
+    background: #121826;
+    color: #fff;
+    padding: 28px 32px;
+    max-width: 380px;
+    width: 90%;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    animation: dk-pop .25s ease;
+}
+
+#digital-karma-modal h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+}
+
+#digital-karma-modal p {
+    line-height: 1.4;
+}
+
+#digital-karma-modal .dk-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+#digital-karma-modal button {
+    flex: 1;
+    cursor: pointer;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background .2s, transform .15s;
+}
+
+#digital-karma-modal button:active {
+    transform: translateY(1px);
+}
+
+#digital-karma-modal .dk-primary {
+    background: #1e9e6f;
+    color: #fff;
+}
+
+#digital-karma-modal .dk-primary:hover {
+    background: #28b681;
+}
+
+#digital-karma-modal .dk-secondary {
+    background: #2d3648;
+    color: #fff;
+}
+
+#digital-karma-modal .dk-secondary:hover {
+    background: #3a455a;
+}
+
+@keyframes dk-pop {
+    from {
+        transform: translateY(8px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

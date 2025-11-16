@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Digital Karma – Settings</title>
+    <style>
+        body {
+            font-family: system-ui, Arial, sans-serif;
+            margin: 26px;
+            max-width: 700px;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        label {
+            font-weight: 600;
+            margin-top: 18px;
+            display: block;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            background: #1e9e6f;
+            color: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .small {
+            font-size: .85rem;
+            color: #555;
+        }
+
+        .pill {
+            display: inline-block;
+            background: #2d3648;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin: 4px 6px 0 0;
+            font-size: .8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Digital Karma Settings</h1>
+    <label>Distracting Sites (one per line)</label>
+    <textarea id="sites" rows="8" placeholder="example.com"></textarea>
+    <label>Threshold Minutes</label>
+    <input type="number" id="threshold" min="1" />
+    <div style="margin-top:24px; display:flex; gap:12px;">
+        <button id="save">Save</button>
+        <button id="reset" style="background:#2d3648;">Reset Defaults</button>
+    </div>
+    <p class="small">Changes auto-apply after saving.</p>
+    <script src="options.js"></script>
+</body>
+
+</html>
